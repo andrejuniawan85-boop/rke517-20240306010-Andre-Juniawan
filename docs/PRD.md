@@ -4,8 +4,6 @@
 
 **The routine today:** Staff record folder borrowing and return details by hand in a paper logbook during clinic hours. When a unit asks for a folder or checks its status, staff flip through pages manually. At the end of the month, staff count entries by hand to summarize activity.
 
-**Reference form:** Photo of an empty form, or one with every name and number covered: `docs/form_photo.jpg`.
-
 ## The problem
 
 The medical records officer at Puskesmas Tebet loses track of borrowed or returned paper folders because borrowing and returns are written only in a physical logbook without a quick status check. Checking folder status takes extra time and delays clinic requests.
@@ -42,14 +40,15 @@ Medical records officer at Puskesmas Tebet, who records and checks folder borrow
 | `unit_poli` | Text | Yes | Unit or poli name must be entered. |
 | `borrower_name` | Text | Yes | Borrower's name must be entered. |
 | `notes` | Text | No | Optional additional notes. |
-| `status` | Text | Yes | Automatically starts as "Dipinjam". Cannot be typed manually. |
-| `return_date` | Date | No | Saved automatically when the folder is returned. |
+| `status` | Text | Yes | Automatically starts as "Dipinjam". When returned, it changes to "Kembali". Cannot be typed manually. |
+| `return_date` | Date | No | Saved automatically as the return date when the folder is returned; remains empty while the folder is borrowed. |
 
 ## Checks for v1.0 (Situation → Action → Result)
 
 - **C-1:** Fictional entries exist in the list → User filters by `record_code` or status → Only matching fictional entries are shown.
 - **C-2:** User submits a new entry with a missing required field → User clicks Save → The entry is blocked and a clear validation message appears.
-- **C-3:** Multiple fictional entries exist for the current month → User opens the monthly summary → Total entries and the number still borrowed match the stored entries.
+- **C-3:** Multiple fictional entries exist → User selects a month and opens the monthly summary → "Total entries" counts all borrowing records whose `date_borrowed` falls within the selected month; "Still borrowed" counts only those same monthly records whose status is `Dipinjam`.
+- **C-4:** An existing borrowing record has status `Dipinjam` → Staff records that the folder has been returned → The record's status changes to `Kembali` and `return_date` is saved as the return date.
 
 ## How I will know it helped
 
