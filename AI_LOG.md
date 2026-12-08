@@ -52,3 +52,38 @@ Perubahan kode sudah dikirim ke branch `v0.2-form`. Catatan ini tidak menyatakan
 - Mempertahankan `app/index.html`, instruksi v0.2, laporan pengujian, dan catatan AI pada branch PR.
 - Pemeriksaan GitHub setelah sinkronisasi menunjukkan branch `v0.2-form` ahead 18 dan behind 0 dari `main`; PR dilaporkan mergeable=true.
 - Sinkronisasi ini tidak menggabungkan PR ke `main`. Pengujian browser lanjutan dan screenshot pesan sukses/reload/validasi/keyboard/zoom masih perlu dilengkapi secara nyata.
+
+# AI Log — V0.3 Tracer Log Tebet
+
+## Tujuan
+Mencatat pemeriksaan dan perbaikan fitur daftar, pencarian, edit, dan pengembalian folder pada PR #3.
+
+## Pemeriksaan awal
+- Branch: `v0.3-list-return`.
+- File aplikasi: `app/index.html`.
+- Instruksi: `docs/agent/INSTRUCTION_v0.3.md`.
+- Fitur yang diperiksa: daftar terbaru, pencarian parsial nomor folder/status, edit, batal, dan catat kembali.
+
+## Perbaikan kode yang dilakukan
+Pada 8 Desember 2026:
+- Memperbaiki event delegation pada tombol Edit dan Catat kembali agar klik pada elemen di dalam tombol tetap ditangani.
+- Meng-escape ID record ketika dirender ke atribut tombol.
+- Memeriksa kolom wajib pada form edit setelah `trim()`, sehingga input kosong atau hanya spasi ditolak.
+- Menambahkan penanganan kegagalan penyimpanan localStorage pada aksi edit dan catat kembali.
+- Menghasilkan tanggal kembali dari komponen tanggal lokal, bukan UTC, untuk menghindari pergeseran tanggal akibat zona waktu.
+- Menambahkan laporan pengujian pada `docs/testing/v0.3-test-report.md`.
+
+## Sinkronisasi dengan main
+- Branch `v0.3-list-return` disinkronkan dengan commit `main` yang diperiksa pada awal pekerjaan.
+- Perubahan roadmap dari PR diselaraskan dengan roadmap terbaru dari `main`.
+- Branch setelah sinkronisasi berada 5 commit di depan dan 0 commit di belakang `main` menurut perbandingan GitHub.
+
+## Status pengujian
+- Pemeriksaan source code dilakukan.
+- Pengujian interaksi browser belum dilakukan dalam sesi ini.
+- Belum ada screenshot browser yang dilampirkan.
+- Skenario daftar, pencarian, no-match, edit/simpan, batal, catat kembali, persistensi setelah reload, dan catatan lain yang tetap Dipinjam masih harus diuji manual.
+- Laporan pengujian tidak menyatakan skenario tersebut lulus.
+
+## Batasan
+Tidak dilakukan merge PR #3 ke `main`. Approval dan merge tetap menunggu review buddy dan hasil pengujian nyata.
