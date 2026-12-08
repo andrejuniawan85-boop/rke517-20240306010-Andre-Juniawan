@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>Tracer Log Tebet — Form Peminjaman</title>
+<style>
+:root{--ink:#17313b;--muted:#647780;--line:#dce7e8;--teal:#0f766e;--teal-dark:#115e59;--mint:#e8f5f2;--bg:#f3f7f7;--white:#fff;--danger:#b42318;--shadow:0 18px 50px rgba(24,59,66,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#0f766e,#155e75);color:white;padding:26px max(22px,calc((100% - 1080px)/2))}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:#ffffff22;display:grid;place-items:center;font-size:22px}.brand small{display:block;color:#c8e9e6;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.brand strong{font-size:18px}
+main{max-width:1080px;margin:34px auto;padding:0 22px 56px}.intro{margin-bottom:24px}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.intro h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:8px 0;color:#14333c}.intro p{color:var(--muted);max-width:680px;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,.8fr);gap:22px;align-items:start}.panel,.sidecard{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.panel{padding:26px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.panel h2{font-size:19px;margin:0}.required-note{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-weight:650;font-size:13px}label span{color:var(--danger)}input,textarea,select{font:inherit;color:var(--ink);width:100%;border:1px solid #cbd9dc;border-radius:10px;padding:12px 13px;background:#fff;outline:none;transition:border .15s,box-shadow .15s}input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f766e18}textarea{min-height:94px;resize:vertical}input::placeholder,textarea::placeholder{color:#9aa9ae}.hint{font-size:12px;color:var(--muted)}
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:22px}.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}.btn-secondary{background:#edf3f3;color:#36515a}.btn-primary{background:var(--teal);color:#fff;box-shadow:0 6px 14px #0f766e25}.btn-primary:hover{background:var(--teal-dark)}.btn:focus-visible{outline:3px solid #f2c66d;outline-offset:2px}
+.sidecard{padding:22px}.side-icon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px;margin-bottom:14px}.sidecard h3{margin:0 0 8px;font-size:16px}.sidecard p{color:var(--muted);font-size:13px;margin:0}.steps{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:13px}.steps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#425a62}.num{flex:none;width:22px;height:22px;border-radius:50%;background:#e5f3f1;color:var(--teal);display:grid;place-items:center;font-size:11px;font-weight:800}
+.notice{margin-top:18px;border:1px solid #f0dcae;background:#fff9e9;border-radius:12px;padding:13px 14px;color:#72551a;font-size:12px}.success{display:none;margin:0 0 20px;padding:15px 16px;border:1px solid #a7d9c5;background:#edfaf3;color:#176344;border-radius:12px}.success.show{display:block}.success strong{display:block;margin-bottom:2px}.error{display:none;color:var(--danger);font-size:12px;margin-top:3px}.error.show{display:block}
+footer{text-align:center;color:#8a9a9e;font-size:12px;padding:0 20px 28px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidecard{order:2}.panel{padding:20px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{align-items:flex-start;flex-direction:column}.actions{flex-direction:column-reverse;align-items:stretch}.btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">▤</div><div><small>Puskesmas Tebet</small><strong>Tracer Log Tebet</strong></div></div></header>
+<main>
+<section class="intro"><div class="eyebrow">Pencatatan peminjaman berkas</div><h1>Form Peminjaman Berkas</h1><p>Catat peminjaman folder rekam medis dengan cepat dan rapi. Isi data peminjaman, lalu simpan untuk merekam transaksi.</p></section>
+<div id="success" class="success" role="status" aria-live="polite"><strong>✓ Data peminjaman berhasil disimpan!</strong><span id="success-detail"></span></div>
+<div class="layout">
+<section class="panel" aria-labelledby="form-title">
+<div class="panel-head"><h2 id="form-title">Detail peminjaman</h2><div class="required-note"><span style="color:#b42318">*</span> Wajib diisi</div></div>
+<form id="borrow-form">
+<div class="grid">
+<div class="field"><label for="record_code">Nomor berkas <span>*</span></label><input id="record_code" name="record_code" type="text" placeholder="Contoh: RM-000123" required maxlength="40" autocomplete="off"><div class="hint">Masukkan nomor pada folder rekam medis.</div></div>
+<div class="field"><label for="date_borrowed">Tanggal peminjaman <span>*</span></label><input id="date_borrowed" name="date_borrowed" type="date" required></div>
+<div class="field"><label for="unit_poli">Unit / Poli <span>*</span></label><input id="unit_poli" name="unit_poli" type="text" placeholder="Contoh: Poli Umum" required maxlength="80"></div>
+<div class="field"><label for="borrower_name">Nama peminjam <span>*</span></label><input id="borrower_name" name="borrower_name" type="text" placeholder="Masukkan nama peminjam" required maxlength="100"></div>
+<div class="field full"><label for="notes">Catatan <span style="color:#8a9a9e;font-weight:400">(opsional)</span></label><textarea id="notes" name="notes" placeholder="Tambahkan keterangan bila diperlukan..." maxlength="500"></textarea></div>
+</div>
+<div class="actions"><button class="btn btn-secondary" type="reset">Kosongkan</button><button class="btn btn-primary" type="submit">Simpan Peminjaman&nbsp; →</button></div>
+</form>
+</section>
+<aside class="sidecard">
+<div class="side-icon" aria-hidden="true">✓</div><h3>Alur pencatatan</h3><p>Pastikan data yang dimasukkan sudah benar sebelum disimpan.</p>
+<ol class="steps"><li><span class="num">1</span><span>Isi nomor berkas dan tanggal peminjaman.</span></li><li><span class="num">2</span><span>Lengkapi unit/poli dan nama peminjam.</span></li><li><span class="num">3</span><span>Tambahkan catatan jika diperlukan.</span></li><li><span class="num">4</span><span>Klik simpan. Status awal tercatat otomatis sebagai <b>Dipinjam</b>.</span></li></ol>
+<div class="notice"><b>Catatan demo:</b> Gunakan nama dan nomor berkas fiktif saja. Jangan masukkan data pasien atau data pribadi asli.</div>
+</aside>
+</div>
+</main>
+<footer>Tracer Log Tebet · Prototipe V02 · Data tersimpan di penyimpanan browser perangkat ini.</footer>
+<script>
+(function(){
+ const KEY='tracerLogTebet.borrowings.v02';
+ const form=document.getElementById('borrow-form');
+ const dateInput=document.getElementById('date_borrowed');
+ const success=document.getElementById('success');
+ const detail=document.getElementById('success-detail');
+ const today=new Date();
+ const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ dateInput.value=localDate;
+ function readRecords(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(!form.reportValidity()) return;
+  const data=new FormData(form);
+  const record={
+   id:'TLT-'+Date.now(),
+   record_code:String(data.get('record_code')).trim(),
+   date_borrowed:String(data.get('date_borrowed')),
+   unit_poli:String(data.get('unit_poli')).trim(),
+   borrower_name:String(data.get('borrower_name')).trim(),
+   notes:String(data.get('notes')||'').trim(),
+   status:'Dipinjam',
+   created_at:new Date().toISOString()
+  };
+  if(!record.record_code||!record.unit_poli||!record.borrower_name){
+   form.reportValidity();return;
+  }
+  try{
+   const records=readRecords();records.push(record);
+   localStorage.setItem(KEY,JSON.stringify(records));
+   success.classList.add('show');
+   detail.textContent=' Nomor berkas '+record.record_code+' · Status: Dipinjam.';
+   form.reset();dateInput.value=localDate;
+   success.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(error){
+   alert('Data belum dapat disimpan. Pastikan penyimpanan browser tidak dinonaktifkan.');
+  }
+ });
+ form.addEventListener('reset',function(){success.classList.remove('show')});
+})();
+</script>
+</body>
+</html>
