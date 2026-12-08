@@ -41,3 +41,5 @@ Perubahan kode sudah dikirim ke branch `v0.2-form`. Catatan ini tidak menyatakan
 - Menambahkan laporan status pengujian di `docs/testing/v0.2-test-report.md`. Semua skenario browser, screenshot, navigasi keyboard, dan zoom 200% secara eksplisit dicatat **belum diuji** karena sesi ini tidak memiliki kendali browser untuk menjalankannya.
 - Belum melakukan sinkronisasi/merge `main` ke `v0.2-form`. Perbandingan GitHub menunjukkan branch diverged (11 commit di depan, 5 di belakang); tanpa akses untuk membaca seluruh tree dan melakukan resolusi merge secara aman, tidak dibuat merge commit atau perubahan paksa pada branch.
 - Tidak mengerjakan fitur v0.3 dan tidak melakukan merge PR.
+
+- Pengguna mengirim screenshot halaman aplikasi yang memperlihatkan satu catatan tersimpan: Folder 111333, poli umum, tanggal 2026-08-12, peminjam budi, catatan kontrol, status Dipinjam. Laporan pengujian diperbarui untuk mencatat bukti tampilan daftar tersimpan tersebut. Screenshot belum diunggah sebagai file ke repositori; bukti proses simpan, pesan sukses, dan reload masih belum terlihat pada screenshot.
