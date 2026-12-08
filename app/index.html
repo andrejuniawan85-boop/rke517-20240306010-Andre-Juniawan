@@ -152,6 +152,15 @@
     if (field) field.removeAttribute('aria-invalid');
   }
 
+  function isValidDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split('-').map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year &&
+      date.getUTCMonth() === month - 1 &&
+      date.getUTCDate() === day;
+  }
+
   function validateForm() {
     const errors = [];
     Object.entries(REQUIRED_FIELDS).forEach(([fieldName, label]) => {
@@ -159,7 +168,7 @@
       const value = field.value.trim();
       let errorText = '';
       if (!value) errorText = label + ' wajib diisi.';
-      else if (fieldName === 'date_borrowed' && !/^\d{4}-\d{2}-\d{2}$/.test(value)) errorText = 'Tanggal dipinjam harus diisi dengan tanggal yang valid.';
+      else if (fieldName === 'date_borrowed' && !isValidDate(value)) errorText = 'Tanggal dipinjam harus berupa tanggal kalender yang valid.';
       if (errorText) {
         document.getElementById('error-' + fieldName).textContent = errorText;
         field.setAttribute('aria-invalid', 'true');
