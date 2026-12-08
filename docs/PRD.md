@@ -25,7 +25,6 @@ Photo of an EMPTY form, or one with every name and number covered: `docs/form_ph
 - Automatic WhatsApp or email notifications
 - Integration with external health information systems or SIMPUS/SATUSEHAT
 
-
 ## Data list
 
 | Field | Type | Required | Rule |
@@ -38,9 +37,9 @@ Photo of an EMPTY form, or one with every name and number covered: `docs/form_ph
 | status | Text | Yes | Automatically starts as "Dipinjam". Cannot be typed manually. |
 | return_date | Date | No | Automatically saved when the folder is returned. |
 
-
 ## Checks for v1.0 (Situation → Action → Result)
-- C-1: Fictional entries exist in the list → User filters by record_code or status → Only matching fictional entries are shown.
-- C-2: User submits a new entry with missing required field → User clicks save → Entry is blocked and a clear validation message appears.
-- C-3:Multiple fictional entries exist for the current month → User opens the monthly summary → Total entries and open count match the stored entries.
-**How I will know it helped:** <The officer can find an entry's status and check monthly counts in under a minute without flipping through paper pages or counting manually.>
+- **C-1:** Fictional entries exist in the list → User filters by record_code or status → Only matching fictional entries are shown.
+- **C-2:** User submits a new entry with a missing required field → User clicks Save → The entry is not saved and a clear validation message appears.
+- **C-3:** Multiple fictional entries exist for the current month → User opens the monthly summary → Total entries and the number of folders still borrowed match the stored entries.
+
+**How I will know it helped:** The officer can find an entry's status and check monthly counts in under a minute without flipping through paper pages or counting manually.
