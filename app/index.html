@@ -6,18 +6,42 @@
   <meta name="theme-color" content="#123b63">
   <title>Tracer Log Tebet — v0.2</title>
   <style>
-    :root{color-scheme:light;--navy:#123b63;--blue:#1769aa;--ink:#172b3d;--muted:#627487;--line:#dce5ed;--bg:#f2f6fa;--green:#176b45}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-    header{background:var(--navy);color:white;padding:28px 20px}header .inner,main{max-width:980px;margin:auto}header p{margin:5px 0 0;color:#d6e5f3}h1{font-size:clamp(1.5rem,4vw,2rem);margin:0}main{padding:24px 16px 48px}
-    .intro{margin:0 0 20px;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px #17324d0a}
-    h2{font-size:1.15rem;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-    label{display:grid;gap:6px;font-weight:650;font-size:.92rem}input,textarea{width:100%;font:inherit;color:var(--ink);padding:11px 12px;border:1px solid #bdcbd8;border-radius:8px;background:white}input:focus,textarea:focus{outline:3px solid #c9e4fb;border-color:var(--blue)}textarea{min-height:88px;resize:vertical}.full{grid-column:1/-1}
-    .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}.btn:hover{background:#0e548d}.hint{font-size:.85rem;color:var(--muted)}
-    .notice{display:none;padding:12px 14px;border-radius:8px;margin:0 0 16px}.notice.show{display:block}.success{background:#e8f6ee;color:#145b39}.error{background:#fff0ef;color:#9b2520}
-    .list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.count{color:var(--muted);font-size:.9rem}.empty{padding:22px;text-align:center;color:var(--muted);background:#f7f9fb;border-radius:9px}
-    .record{border:1px solid var(--line);border-radius:10px;padding:15px;margin-top:11px}.record-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.record h3{font-size:1rem;margin:0}.record p{margin:5px 0 0;color:var(--muted);font-size:.9rem}.status{white-space:nowrap;background:#fff4d8;color:#805400;border-radius:20px;padding:4px 10px;font-size:.78rem;font-weight:750}
+    :root{color-scheme:light;--navy:#123b63;--blue:#1769aa;--ink:#172b3d;--muted:#627487;--line:#dce5ed;--bg:#f2f6fa;--red:#a12622}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:var(--navy);color:white;padding:28px 20px}
+    header .inner,main{max-width:760px;margin:auto}
+    header p{margin:5px 0 0;color:#d6e5f3}
+    h1{font-size:clamp(1.5rem,4vw,2rem);margin:0}
+    main{padding:24px 16px 48px}
+    .intro{margin:0 0 20px;color:var(--muted)}
+    .panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px #17324d0a}
+    h2{font-size:1.15rem;margin:0 0 16px}
+    form{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+    label{display:grid;gap:6px;font-weight:650;font-size:.95rem}
+    input,textarea{width:100%;min-width:0;font:inherit;color:var(--ink);padding:11px 12px;border:1px solid #bdcbd8;border-radius:8px;background:white}
+    input:focus,textarea:focus,button:focus-visible{outline:3px solid #c9e4fb;outline-offset:2px;border-color:var(--blue)}
+    textarea{min-height:88px;resize:vertical}
+    .field-error{min-height:0;color:var(--red);font-size:.85rem;font-weight:500}
+    .field-error:empty{display:none}
+    .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer}
+    .btn:hover{background:#0e548d}
+    .hint{font-size:.85rem;color:var(--muted)}
+    .notice{display:none;padding:12px 14px;border-radius:8px;margin:0 0 16px;overflow-wrap:anywhere}
+    .notice.show{display:block}
+    .success{background:#e8f6ee;color:#145b39}
+    .error{background:#fff0ef;color:#9b2520}
+    .list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .count{color:var(--muted);font-size:.9rem}
+    .empty{padding:22px;text-align:center;color:var(--muted);background:#f7f9fb;border-radius:9px}
+    .record{border:1px solid var(--line);border-radius:10px;padding:15px;margin-top:11px;overflow-wrap:anywhere}
+    .record-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+    .record h3{font-size:1rem;margin:0}
+    .record p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+    .status{white-space:nowrap;background:#fff4d8;color:#805400;border-radius:20px;padding:4px 10px;font-size:.78rem;font-weight:750}
     footer{text-align:center;color:var(--muted);font-size:.82rem;padding:4px 0 24px}
-    @media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:17px}.record-top{align-items:flex-start}}
+    @media(max-width:480px){.panel{padding:17px}.record-top{align-items:flex-start;flex-wrap:wrap}}
   </style>
 </head>
 <body>
@@ -27,27 +51,29 @@
     <section class="panel" aria-labelledby="form-title">
       <h2 id="form-title">Form peminjaman</h2>
       <div id="message" class="notice" role="status" aria-live="polite"></div>
-      <form id="borrowForm">
-        <div class="grid">
-          <label>Nomor folder *
-            <input name="record_code" required maxlength="60" autocomplete="off" placeholder="Contoh: 000123">
-          </label>
-          <label>Tanggal dipinjam *
-            <input name="date_borrowed" type="date" required>
-          </label>
-          <label>Unit / Poli *
-            <input name="unit_poli" required maxlength="100" placeholder="Contoh: Poli Umum">
-          </label>
-          <label>Nama peminjam *
-            <input name="borrower_name" required maxlength="120" placeholder="Nama peminjam">
-          </label>
-          <label class="full">Catatan (opsional)
-            <textarea name="notes" maxlength="1000" placeholder="Tambahkan catatan jika diperlukan"></textarea>
-          </label>
-          <div class="full actions">
-            <button class="btn" type="submit">Simpan peminjaman</button>
-            <span class="hint">Status akan otomatis menjadi Dipinjam.</span>
-          </div>
+      <form id="borrowForm" novalidate>
+        <label for="record_code">Nomor folder *
+          <input id="record_code" name="record_code" required maxlength="60" autocomplete="off" aria-describedby="error-record_code" placeholder="Contoh: 000123">
+          <span class="field-error" id="error-record_code"></span>
+        </label>
+        <label for="date_borrowed">Tanggal dipinjam *
+          <input id="date_borrowed" name="date_borrowed" type="date" required aria-describedby="error-date_borrowed">
+          <span class="field-error" id="error-date_borrowed"></span>
+        </label>
+        <label for="unit_poli">Unit / Poli *
+          <input id="unit_poli" name="unit_poli" required maxlength="100" aria-describedby="error-unit_poli" placeholder="Contoh: Poli Umum">
+          <span class="field-error" id="error-unit_poli"></span>
+        </label>
+        <label for="borrower_name">Nama peminjam *
+          <input id="borrower_name" name="borrower_name" required maxlength="120" aria-describedby="error-borrower_name" placeholder="Nama peminjam">
+          <span class="field-error" id="error-borrower_name"></span>
+        </label>
+        <label for="notes">Catatan (opsional)
+          <textarea id="notes" name="notes" maxlength="1000" placeholder="Tambahkan catatan jika diperlukan"></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn" type="submit">Simpan peminjaman</button>
+          <span class="hint">Status akan otomatis menjadi Dipinjam.</span>
         </div>
       </form>
     </section>
@@ -61,10 +87,21 @@
 (() => {
   'use strict';
   const STORAGE_KEY = 'tracerLogTebet_v02';
+  const REQUIRED_FIELDS = {
+    record_code: 'Nomor folder',
+    date_borrowed: 'Tanggal dipinjam',
+    unit_poli: 'Unit / Poli',
+    borrower_name: 'Nama peminjam'
+  };
   const form = document.getElementById('borrowForm');
   const message = document.getElementById('message');
   const recordsEl = document.getElementById('records');
   const countEl = document.getElementById('recordCount');
+
+  function showMessage(text, type) {
+    message.textContent = text;
+    message.className = 'notice show ' + type;
+  }
 
   function readRecords() {
     try {
@@ -73,14 +110,9 @@
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? parsed.filter(item => item && typeof item === 'object') : [];
     } catch (error) {
-      showMessage('Data lokal tidak dapat dibaca. Periksa pengaturan penyimpanan browser.', 'error');
+      showMessage('Data lokal tidak dapat dibaca. Periksa penyimpanan browser sebelum menyimpan data baru.', 'error');
       return [];
     }
-  }
-
-  function showMessage(text, type) {
-    message.textContent = text;
-    message.className = 'notice show ' + type;
   }
 
   function addText(parent, tag, text, className) {
@@ -93,7 +125,7 @@
 
   function render() {
     const records = readRecords().slice().reverse();
-    countEl.textContent = records.length + (records.length === 1 ? ' catatan' : ' catatan');
+    countEl.textContent = records.length + ' catatan';
     recordsEl.replaceChildren();
     if (!records.length) {
       addText(recordsEl, 'p', 'Belum ada catatan peminjaman. Data yang disimpan akan tampil di sini.', 'empty');
@@ -104,9 +136,7 @@
       card.className = 'record';
       const top = document.createElement('div');
       top.className = 'record-top';
-      const title = document.createElement('h3');
-      title.textContent = 'Folder ' + (record.record_code || '-');
-      top.appendChild(title);
+      addText(top, 'h3', 'Folder ' + (record.record_code || '-'));
       addText(top, 'span', record.status || 'Dipinjam', 'status');
       card.appendChild(top);
       addText(card, 'p', (record.unit_poli || '-') + ' · ' + (record.date_borrowed || '-') + ' · ' + (record.borrower_name || '-'));
@@ -115,9 +145,54 @@
     });
   }
 
+  function clearFieldError(fieldName) {
+    const field = form.elements[fieldName];
+    const error = document.getElementById('error-' + fieldName);
+    if (error) error.textContent = '';
+    if (field) field.removeAttribute('aria-invalid');
+  }
+
+  function validateForm() {
+    const errors = [];
+    Object.entries(REQUIRED_FIELDS).forEach(([fieldName, label]) => {
+      const field = form.elements[fieldName];
+      const value = field.value.trim();
+      let errorText = '';
+      if (!value) errorText = label + ' wajib diisi.';
+      else if (fieldName === 'date_borrowed' && !/^\d{4}-\d{2}-\d{2}$/.test(value)) errorText = 'Tanggal dipinjam harus diisi dengan tanggal yang valid.';
+      if (errorText) {
+        document.getElementById('error-' + fieldName).textContent = errorText;
+        field.setAttribute('aria-invalid', 'true');
+        errors.push(field);
+      } else {
+        clearFieldError(fieldName);
+      }
+    });
+    return errors;
+  }
+
+  function formatIndonesianDate(dateValue) {
+    const parts = dateValue.split('-').map(Number);
+    const date = new Date(parts[0], parts[1] - 1, parts[2]);
+    return new Intl.DateTimeFormat('id-ID', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    }).format(date);
+  }
+
+  Object.keys(REQUIRED_FIELDS).forEach(fieldName => {
+    form.elements[fieldName].addEventListener('input', () => clearFieldError(fieldName));
+    form.elements[fieldName].addEventListener('change', () => clearFieldError(fieldName));
+  });
+
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    const invalidFields = validateForm();
+    if (invalidFields.length) {
+      showMessage('Periksa kembali kolom yang wajib diisi. Kolom yang belum lengkap ditandai di bawah masing-masing isian.', 'error');
+      invalidFields[0].focus();
+      return;
+    }
+
     const data = Object.fromEntries(new FormData(form));
     const record = {
       record_code: data.record_code.trim(),
@@ -128,16 +203,17 @@
       status: 'Dipinjam',
       return_date: null
     };
-    if (!record.record_code || !record.unit_poli || !record.borrower_name) {
-      showMessage('Mohon lengkapi semua kolom wajib.', 'error');
-      return;
-    }
+
     const records = readRecords();
     records.push(record);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      showMessage('Peminjaman folder ' + record.record_code + ' berhasil disimpan.', 'success');
+      showMessage(
+        'Folder ' + record.record_code + ' dicatat dipinjam ' + record.unit_poli + ', ' + formatIndonesianDate(record.date_borrowed) + '.',
+        'success'
+      );
       form.reset();
+      Object.keys(REQUIRED_FIELDS).forEach(clearFieldError);
       render();
     } catch (error) {
       showMessage('Gagal menyimpan data. Pastikan penyimpanan browser tersedia dan tidak penuh.', 'error');
