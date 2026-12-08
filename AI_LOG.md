@@ -43,3 +43,12 @@ Perubahan kode sudah dikirim ke branch `v0.2-form`. Catatan ini tidak menyatakan
 - Tidak mengerjakan fitur v0.3 dan tidak melakukan merge PR.
 
 - Pengguna mengirim screenshot halaman aplikasi yang memperlihatkan satu catatan tersimpan: Folder 111333, poli umum, tanggal 2026-08-12, peminjam budi, catatan kontrol, status Dipinjam. Laporan pengujian diperbarui untuk mencatat bukti tampilan daftar tersimpan tersebut. Screenshot belum diunggah sebagai file ke repositori; bukti proses simpan, pesan sukses, dan reload masih belum terlihat pada screenshot.
+
+
+## Sinkronisasi branch dengan main
+
+- Pada 8 Desember 2026, branch `v0.2-form` disinkronkan dengan commit terbaru `main` melalui merge commit `5b1158fd24c3d0abd896c5e40f8cba4604b788c5`.
+- README.md dan docs/PRD.md kemudian disamakan kembali dengan versi terbaru `main`, agar perubahan v0.2 tidak mengembalikan dokumentasi proyek ke versi lama.
+- Mempertahankan `app/index.html`, instruksi v0.2, laporan pengujian, dan catatan AI pada branch PR.
+- Pemeriksaan GitHub setelah sinkronisasi menunjukkan branch `v0.2-form` ahead 18 dan behind 0 dari `main`; PR dilaporkan mergeable=true.
+- Sinkronisasi ini tidak menggabungkan PR ke `main`. Pengujian browser lanjutan dan screenshot pesan sukses/reload/validasi/keyboard/zoom masih perlu dilengkapi secara nyata.
