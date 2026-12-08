@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracer Log Tebet — v0.2</title>
+<style>
+body{font:16px Arial,sans-serif;max-width:850px;margin:32px auto;padding:0 16px;color:#172033;background:#f5f7fb}
+main{background:white;padding:24px;border-radius:12px;box-shadow:0 2px 12px #0001}
+h1{margin-top:0}form{display:grid;gap:12px;grid-template-columns:1fr 1fr}label{display:grid;gap:6px;font-weight:600}input,textarea{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:6px}textarea{min-height:70px}button{padding:11px 16px;background:#1455a3;color:white;border:0;border-radius:6px;font-weight:700;cursor:pointer}.wide{grid-column:1/-1}.message{padding:12px;background:#e8f7ed;color:#14532d;border-radius:6px}.error{background:#fee2e2;color:#991b1b}.record{border-top:1px solid #ddd;padding:12px 0}
+</style>
+</head>
+<body><main>
+<h1>Tracer Log Tebet</h1><p>v0.2 — Form pencatatan peminjaman folder</p>
+<div id="message" aria-live="polite"></div>
+<form id="borrowForm">
+<label>Nomor folder *<input name="record_code" required placeholder="Contoh: 000123"></label>
+<label>Tanggal dipinjam *<input name="date_borrowed" type="date" required></label>
+<label>Unit / Poli *<input name="unit_poli" required placeholder="Contoh: Poli Umum"></label>
+<label>Nama peminjam *<input name="borrower_name" required placeholder="Nama peminjam"></label>
+<label class="wide">Catatan (opsional)<textarea name="notes"></textarea></label>
+<div class="wide"><button type="submit">Simpan peminjaman</button></div>
+</form>
+<h2>Catatan tersimpan</h2><div id="records"></div>
+</main>
+<script>
+const KEY='tracerLogTebet_v02';
+const form=document.getElementById('borrowForm'), message=document.getElementById('message'), recordsEl=document.getElementById('records');
+function getRecords(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function render(){const records=getRecords();recordsEl.innerHTML=records.length?records.slice().reverse().map(r=>'<div class="record"><strong>Folder '+escapeHtml(r.record_code)+'</strong> — '+escapeHtml(r.unit_poli)+'<br>'+escapeHtml(r.date_borrowed)+' · '+escapeHtml(r.borrower_name)+' · <b>'+r.status+'</b>'+(r.notes?'<br>'+escapeHtml(r.notes):'')+'</div>').join(''):'<p>Belum ada catatan peminjaman.</p>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=Object.fromEntries(new FormData(form));const rec={...d,status:'Dipinjam',return_date:null};const all=getRecords();all.push(rec);localStorage.setItem(KEY,JSON.stringify(all));const date=new Date(d.date_borrowed+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});message.className='message';message.textContent='Folder '+d.record_code+' dicatat dipinjam '+d.unit_poli+', '+date+'.';form.reset();render()});
+render();
+</script></body></html>
