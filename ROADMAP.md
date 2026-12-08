@@ -33,3 +33,4 @@ One slice per week. Each slice has a check you can run live in a 2-minute demo. 
 | Date | What changed in the plan | Why |
 |---|---|---|
 | 8 December 2026 | Clarified the v0.1 launch slice for Tracer Log Tebet and aligned the repository overview, PRD, and roadmap. | Make the launch deliverables consistent and easy for a buddy to review in a short demo. |
+| 8 December 2026 | Defined separate v0.2 and v0.3 Tracer Log Tebet slices. | Make each weekly deliverable specific and independently demonstrable in two minutes. |
