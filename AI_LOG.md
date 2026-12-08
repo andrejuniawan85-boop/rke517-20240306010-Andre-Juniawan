@@ -1,38 +1,36 @@
 # AI Log — V0.2 Tracer Log Tebet
 
 ## Tujuan
-Mencatat proses bantuan AI untuk persiapan implementasi dan review fitur form peminjaman folder V0.2.
+Mencatat bantuan AI dalam pemeriksaan dan perbaikan fitur form peminjaman folder V0.2.
 
-## Ringkasan pemeriksaan kode
+## Pemeriksaan awal
 File yang diperiksa: `app/index.html` pada branch `v0.2-form`.
 
-Fitur yang terlihat pada kode saat pemeriksaan:
-- Form peminjaman dengan field nomor folder, tanggal dipinjam, unit/poli, nama peminjam, dan catatan opsional.
-- Empat field wajib menggunakan atribut `required`.
-- Data peminjaman diberi status `Dipinjam`.
-- Data disimpan di `localStorage` dengan key `tracerLogTebet_v02`.
-- Daftar catatan dirender kembali dari penyimpanan browser saat halaman dimuat.
-- Pesan status ditampilkan melalui elemen dengan `aria-live="polite"`.
+Kondisi awal yang ditemukan:
+- Form menggunakan dua kolom pada layar lebar.
+- Validasi belum menampilkan pesan kesalahan khusus untuk setiap kolom.
+- Pesan sukses hanya menampilkan nomor folder.
+- File aplikasi yang sama ditemukan di `app/index.html` dan `docs/index.html`.
 
-## Catatan pemeriksaan dan pekerjaan lanjutan
-Pada saat log ini dibuat, pemeriksaan kode menunjukkan:
-- Layout form masih menggunakan dua kolom pada layar lebar.
-- Validasi masih mengandalkan `form.reportValidity()` dan belum menampilkan pesan khusus per nama field.
-- Input tanggal masih menggunakan `type="date"`; tampilan nama bulan bergantung pada browser/locale.
-- Belum ada bukti pengujian manual untuk penyimpanan setelah reload, urutan keyboard Tab, dan zoom 200%.
-- Wireframe `docs/wireframe_v0.2.jpg` belum diverifikasi keberadaannya pada branch ini.
-- Dokumen instruksi `docs/agent/INSTRUCTION_v0.2.md` perlu diperiksa kesesuaiannya dengan instruksi tugas.
+## Perbaikan kode
+Pada 8 Desember 2026 dilakukan perubahan berikut:
+- Mengubah form menjadi satu kolom.
+- Menambahkan validasi per kolom wajib: nomor folder, tanggal dipinjam, unit/poli, dan nama peminjam.
+- Memeriksa nilai teks setelah `trim()` agar isian yang hanya berisi spasi ditolak.
+- Menampilkan pesan kesalahan pada kolom terkait dan mengarahkan fokus ke kolom pertama yang belum lengkap.
+- Mengubah pesan sukses agar memuat nomor folder, unit/poli, dan tanggal dalam format tanggal Indonesia.
+- Mempertahankan status otomatis `Dipinjam` dan penyimpanan melalui `localStorage`.
+- Menetapkan `app/index.html` sebagai satu-satunya file sumber aplikasi dan menghapus salinan duplikat `docs/index.html`.
+- Memperbarui instruksi v0.2 agar sesuai dengan kriteria review.
 
-## Checklist sebelum review buddy
-- [ ] Cocokkan urutan dan label field dengan formulir/wireframe sumber.
-- [ ] Terapkan layout satu kolom sesuai ketentuan tugas.
-- [ ] Tambahkan pesan validasi spesifik dan pastikan nilai input tidak hilang saat validasi gagal.
-- [ ] Verifikasi tampilan tanggal sesuai ketentuan.
-- [ ] Uji simpan, reload, dan persistensi data.
-- [ ] Uji navigasi keyboard dan zoom 200%.
-- [ ] Tambahkan/konfirmasi wireframe V0.2 dan dokumen instruksi.
-- [ ] Lampirkan hasil pengujian pada Pull Request.
-- [ ] Minta buddy melakukan review dan mencatat hasilnya.
+## Pengujian yang masih harus dilakukan
+Pengujian browser berikut belum diklaim selesai dan perlu dilakukan secara manual:
+- Simpan satu data fiktif dan pastikan pesan sukses serta status `Dipinjam` tampil.
+- Muat ulang halaman dan pastikan data tetap tersimpan.
+- Uji setiap kolom wajib dalam kondisi kosong dan hanya berisi spasi.
+- Uji navigasi menggunakan keyboard (Tab dan Shift+Tab).
+- Uji tampilan pada zoom 200%.
+- Lampirkan bukti pengujian yang benar-benar dilakukan pada Pull Request.
 
 ## Batasan
-Log ini mencatat kondisi yang terlihat dari pemeriksaan file, bukan klaim bahwa pengujian browser telah dijalankan atau seluruh kriteria penerimaan telah lulus. Isi log perlu diperbarui jika perubahan kode dan pengujian berikutnya sudah dilakukan.
+Perubahan kode sudah dikirim ke branch `v0.2-form`. Catatan ini tidak menyatakan bahwa pengujian browser atau seluruh kriteria penerimaan telah lulus.
