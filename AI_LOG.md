@@ -34,3 +34,10 @@ Pengujian browser berikut belum diklaim selesai dan perlu dilakukan secara manua
 
 ## Batasan
 Perubahan kode sudah dikirim ke branch `v0.2-form`. Catatan ini tidak menyatakan bahwa pengujian browser atau seluruh kriteria penerimaan telah lulus.
+
+## Pembaruan pekerjaan lanjutan
+
+- Menambahkan pemeriksaan tanggal kalender pada `app/index.html`: tanggal harus cocok dengan tahun, bulan, dan hari yang benar, bukan sekadar pola `YYYY-MM-DD`.
+- Menambahkan laporan status pengujian di `docs/testing/v0.2-test-report.md`. Semua skenario browser, screenshot, navigasi keyboard, dan zoom 200% secara eksplisit dicatat **belum diuji** karena sesi ini tidak memiliki kendali browser untuk menjalankannya.
+- Belum melakukan sinkronisasi/merge `main` ke `v0.2-form`. Perbandingan GitHub menunjukkan branch diverged (11 commit di depan, 5 di belakang); tanpa akses untuk membaca seluruh tree dan melakukan resolusi merge secara aman, tidak dibuat merge commit atau perubahan paksa pada branch.
+- Tidak mengerjakan fitur v0.3 dan tidak melakukan merge PR.
