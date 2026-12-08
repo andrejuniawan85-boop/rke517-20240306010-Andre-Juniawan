@@ -6,12 +6,23 @@ Change this file only through a pull request, and say why in the PR.
 | Week | Tag | Slice (make it specific to your app) | Done when (Situation → Action → Result) | Feedback from |
 |---|---|---|---|---|
 | 8 | v0.1 | Launch: PRD, roadmap, repository | Files in place, buddy reviewed the launch PR | Buddy |
-## Week 9 (`v0.2`) — First working slice (search & core entry)
-- Plan: Build the minimal Slice 1 flow with the fields the user looks for most and basic fictional record entry.
-- Done when: A user can add a fictional record, search/filter by the main lookup field, and show the flow in a 2-minute demo.
-## Week 10 (`v0.3`) — Full data list and required fields
-- Plan: Expand the form to cover the remaining fields, types, and required/optional rules from the PRD data list.
-- Done when: All PRD data list fields are present and required fields are enforced in a 2-minute demo.
+
+## Week 9 (v0.2) - Borrowing Form
+
+- Plan: Build a borrowing form that saves one record with all required and optional fields.
+- Fields: record_code, date_borrowed, unit_poli, borrower_name, notes, status, return_date.
+- Status starts automatically as "Dipinjam".
+- Done when: A fictional record can be saved and remains available after reloading the page.
+
+
+## Week 10 (v0.3) - Find and Fix
+
+- Plan: Build a folder list, search, and edit feature.
+- List: Show newest records first with folder number, unit/poli, borrowing date, and status.
+- Search: Find records by partial folder number or status.
+- Edit: Change status from "Dipinjam" to "Kembali" and save the return date.
+- Done when: A user can find a borrowed folder, record its return, and see the updated status in the list.
+
 ## Week 11 (`v0.4`) — Validation and status/update flow
 - Plan: Add input validation rules and core status/update actions so records stay consistent.
 - Done when: Invalid inputs are blocked with clear messages and status updates work in a 2-minute demo.
@@ -24,7 +35,8 @@ Change this file only through a pull request, and say why in the PR.
 ## Week 14 (`v1.0`) — Final polish and release
 - Plan: Finalize the v1.0 scope, clean up documentation/notes, and prepare the final walkthrough.
 - Done when: The complete v1.0 routine runs end-to-end with fictional data in a 2-minute demo.
-## Change log
-| Date | What changed in the plan | Why |
-|---|---|---|
-| | | |
+
+## Change Log
+
+- Updated v0.2 to focus on a borrowing form that saves a complete record.
+- Updated v0.3 to focus on list, search, and edit features for recording folder returns.
